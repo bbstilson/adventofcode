@@ -19,6 +19,12 @@ Edit which day you want to run [here](src/main.rs), then:
 cargo r
 ```
 
+Editing / Developing
+
+```bash
+cargo clippy
+```
+
 ## Random Things Implemented
 
 - Voronoi Diagram - ([2018 - Day 6](./adventofcode/src/bbstilson/aoc2018/Day6Part1.scala))
