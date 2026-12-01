@@ -80,9 +80,7 @@ impl Plot {
     }
 
     pub fn value(&self) -> usize {
-        self.item_to_subplots
-            .iter()
-            .map(|(_item, subplots)| {
+        self.item_to_subplots.values().map(|subplots| {
                 subplots
                     .iter()
                     .map(|subplot| subplot.area() * subplot.perimeter())
@@ -159,7 +157,7 @@ impl Map {
             // down
             Some(idx + self.width),
             // left
-            if idx % self.width == 0 {
+            if idx.is_multiple_of(self.width) {
                 None
             } else {
                 idx.checked_sub(1)

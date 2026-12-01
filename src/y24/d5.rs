@@ -57,11 +57,9 @@ fn part1(rules: &Rules, updates: &Vec<Vec<u32>>) {
                 // O(n^2)
                 if let Some((child_position, _)) =
                     update.iter().enumerate().find(|(_, x)| child.contains(x))
-                {
-                    if page_position > child_position {
+                    && page_position > child_position {
                         update_valid = false;
                     }
-                }
             }
         }
         if update_valid {
@@ -86,11 +84,9 @@ fn part2(rules: &Rules, updates: &Vec<Vec<u32>>) {
                 // O(n^2)
                 if let Some((child_position, _)) =
                     update.iter().enumerate().find(|(_, x)| child.contains(x))
-                {
-                    if page_position > child_position {
+                    && page_position > child_position {
                         update_valid = false;
                     }
-                }
             }
         }
         if !update_valid {

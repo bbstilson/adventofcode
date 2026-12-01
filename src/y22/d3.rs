@@ -33,13 +33,13 @@ impl AdventOfCode for Day3 {
             .sum();
 
         let part2: u32 = input
-            .chunks_exact(3)
+            .as_chunks::<3>().0.iter()
             .map(|sacks| {
                 sacks
                     .to_vec()
                     .iter()
                     .map(|sack| sack.chars().collect::<HashSet<char>>())
-                    .reduce(|l, r| l.intersection(&r).map(|c| *c).collect())
+                    .reduce(|l, r| l.intersection(&r).copied().collect())
                     .unwrap()
                     .iter()
                     .map(|c| ascii_to_score(u32::from(*c)))

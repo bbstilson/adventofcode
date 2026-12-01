@@ -21,21 +21,21 @@ impl Day {
         let mut bulbs = [0u32; 1_000_000];
 
         // todo: rayon this bitch
-        for bulb in 0..bulbs.len() {
+        for (bulb, item) in bulbs.iter_mut().enumerate() {
             for (action, range) in &instructions {
                 if range.contains(bulb) {
-                    match (bulbs[bulb], action) {
-                        (_, Action::On) => bulbs[bulb] = 1,
-                        (_, Action::Off) => bulbs[bulb] = 0,
-                        (1, Action::Toggle) => bulbs[bulb] = 0,
-                        (0, Action::Toggle) => bulbs[bulb] = 1,
+                    match (*item, action) {
+                        (_, Action::On) => *item = 1,
+                        (_, Action::Off) => *item = 0,
+                        (1, Action::Toggle) => *item = 0,
+                        (0, Action::Toggle) => *item = 1,
                         _ => unimplemented!("wahhhh"),
                     }
                 }
             }
         }
 
-        let num_lit: u32 = bulbs.to_vec().into_iter().sum();
+        let num_lit: u32 = bulbs.iter().sum();
 
         println!("{num_lit}");
 
@@ -49,7 +49,7 @@ impl Day {
         let mut bulbs = [0u64; 1_000_000];
 
         // todo: rayon this bitch
-        for bulb in 0..bulbs.len() {
+        for (bulb, item) in bulbs.iter_mut().enumerate() {
             for (action, range) in &instructions {
                 if range.contains(bulb) {
                     // The phrase turn on actually means that you should increase the
@@ -59,14 +59,14 @@ impl Day {
                     // The phrase toggle actually means that you should increase the
                     // brightness of those lights by 2.
                     match action {
-                        Action::On => bulbs[bulb] += 1,
+                        Action::On => *item += 1,
                         Action::Off => {
-                            let cur = bulbs[bulb];
+                            let cur = *item;
                             if cur > 0 {
-                                bulbs[bulb] = cur - 1;
+                                *item = cur - 1;
                             }
                         }
-                        Action::Toggle => bulbs[bulb] += 2,
+                        Action::Toggle => *item += 2,
                     }
                 }
             }
@@ -74,7 +74,7 @@ impl Day {
 
         // What is the total brightness of all lights combined after following
         // Santa's instructions?
-        let num_lit: u64 = bulbs.to_vec().into_iter().sum();
+        let num_lit: u64 = bulbs.iter().copied().sum();
 
         println!("{num_lit}");
 

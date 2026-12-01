@@ -12,7 +12,7 @@ impl AdventOfCode for Day6 {
         let signal = input.first().unwrap().chars().collect::<Vec<char>>();
 
         let all_chars_different =
-            |cs: &&[char]| cs.to_vec().into_iter().collect::<HashSet<char>>().len() == cs.len();
+            |cs: &&[char]| cs.iter().copied().collect::<HashSet<char>>().len() == cs.len();
 
         let (part_1, _) = signal
             .windows(4)

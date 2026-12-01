@@ -7,7 +7,7 @@ pub struct Day13;
 impl AdventOfCode for Day13 {
     fn solve() -> Result<()> {
         let input = Day13::input_raw(2022, 13)?;
-        let _paired = input
+        input
             .split("\n\n")
             .take(2)
             .for_each(|c| println!("\n{}", c));

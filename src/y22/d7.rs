@@ -19,7 +19,7 @@ impl FileDir {
         }
     }
 
-    pub fn mk_at_path(&mut self, path: &Vec<String>, name: String, size: u32) {
+    pub fn mk_at_path(&mut self, path: &[String], name: String, size: u32) {
         let mut fd = self.children.get_mut(&path[0]).unwrap();
         for p in &path[1..] {
             fd = fd.children.get_mut(p).unwrap();
@@ -44,7 +44,7 @@ impl AdventOfCode for Day7 {
         };
         let mut path: Vec<String> = vec![];
 
-        for line in input.iter().skip(0) {
+        for line in input.iter() {
             if line.starts_with("$ cd") {
                 let change = line.strip_prefix("$ cd ").unwrap().to_string();
                 if change == ".." {

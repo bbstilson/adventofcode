@@ -99,8 +99,8 @@ fn solve(springs: &str, segments: &[usize]) -> usize {
                     let at_end = segment == springs.len();
                     let range = if at_end { segment } else { segment + 1 };
                     match springs.get(0..range) {
-                        Some(s) => {
-                            if s.chars().take(segment).all(|c| c != '.') {
+                        Some(s)
+                            if s.chars().take(segment).all(|c| c != '.') => {
                                 if at_end && segments.len() == 1 {
                                     1
                                 } else if !s.ends_with('#') {
@@ -116,10 +116,7 @@ fn solve(springs: &str, segments: &[usize]) -> usize {
                                 } else {
                                     0
                                 }
-                            } else {
-                                0
                             }
-                        }
                         _ => 0,
                     }
                 }

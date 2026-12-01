@@ -1,22 +1,21 @@
 [package]
 name = "adventofcode"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.100"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-anyhow = "1.0.65"
-fancy-regex = "0.13.0"
-home = "0.5.4"
-itertools = "0.13.0"
-lazy_static = "1.4.0"
-num = "0.4.1"
-once_cell = "1.18.0"
-regex = "1.7.0"
+anyhow = "1"
+fancy-regex = "0.13"
+home = "0.5"
+itertools = "0.13"
+num = "0.4"
+once_cell = "1.21"
+regex = "1.13"
 reqwest = { version = "0.12", features = ["blocking", "json", "cookies"] }
-md-5 = "0.10.6"
+md-5 = "0.10"
 hex = "0.4"
-petgraph = "0.6.5"
-serde = "1.0.204"
-serde_json = "1.0.121"
+serde = "1"
+serde_json = "1"

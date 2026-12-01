@@ -1,5 +1,3 @@
-use std::u32;
-
 use anyhow::Result;
 
 use crate::adventofcode::AdventOfCode;

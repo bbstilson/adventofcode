@@ -1,13 +1,12 @@
+use std::sync::LazyLock;
+
 use anyhow::Result;
-use lazy_static::lazy_static;
 use regex::Regex;
 
 use crate::adventofcode::AdventOfCode;
 
-lazy_static! {
-    static ref LINE_REGEX: Regex =
-        Regex::new(r"(?P<a>\d+)\-(?P<b>\d+),(?P<c>\d+)\-(?P<d>\d+)").unwrap();
-}
+static LINE_REGEX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?P<a>\d+)\-(?P<b>\d+),(?P<c>\d+)\-(?P<d>\d+)").unwrap());
 
 pub struct Day4;
 

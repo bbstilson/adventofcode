@@ -22,7 +22,7 @@ impl AdventOfCode for Day10 {
             })
             .collect::<Vec<_>>();
 
-        let mut cpu = CPU::new(_program);
+        let mut cpu = Cpu::new(_program);
         // let mut cpu = CPU::new(sample::PROGRAM.to_vec());
         part1(&mut cpu);
         cpu.restart();
@@ -32,7 +32,7 @@ impl AdventOfCode for Day10 {
     }
 }
 
-fn part1(cpu: &mut CPU) {
+fn part1(cpu: &mut Cpu) {
     let checkins = HashSet::from([20, 60, 100, 140, 180, 220]);
     let mut signals = vec![];
     for cycle in 1..=220 {
@@ -46,7 +46,7 @@ fn part1(cpu: &mut CPU) {
     println!("part 1: {}", signals.iter().sum::<i32>());
 }
 
-fn part2(cpu: &mut CPU) {
+fn part2(cpu: &mut Cpu) {
     let mut screen: [char; 240] = ['.'; 240];
     let screen_width = 40;
 
@@ -77,16 +77,16 @@ pub enum Instruction {
     Addx(i32),
 }
 
-pub struct CPU {
+pub struct Cpu {
     register: i32,
     program: Vec<Instruction>,
     idx: usize,
     cache: Option<Instruction>,
 }
 
-impl CPU {
-    pub fn new(program: Vec<Instruction>) -> CPU {
-        CPU {
+impl Cpu {
+    pub fn new(program: Vec<Instruction>) -> Cpu {
+        Cpu {
             program,
             idx: 0,
             register: 1,
@@ -123,7 +123,7 @@ impl CPU {
     }
 }
 
-impl std::fmt::Debug for CPU {
+impl std::fmt::Debug for Cpu {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("CPU")
             .field("register", &self.register)

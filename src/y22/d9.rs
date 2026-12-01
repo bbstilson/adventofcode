@@ -76,7 +76,7 @@ struct Rope {
 impl Rope {
     pub fn size(n: usize) -> Rope {
         Rope {
-            knots: std::iter::repeat(Coord::new()).take(n).collect(),
+            knots: std::iter::repeat_n(Coord::new(), n).collect(),
             seen: HashSet::from([Coord::new()]),
         }
     }
@@ -119,8 +119,7 @@ impl Rope {
                 }
 
                 Some(next)
-            })
-            .map(|c| c.clone());
+            });
 
         self.knots = std::iter::once(first).chain(next).collect::<Vec<_>>();
     }

@@ -33,11 +33,9 @@ fn step(n: i64) -> i64 {
 }
 
 fn offset(row: usize, col: usize) -> usize {
-    let mut add = 0;
     let mut out = sum_factorial(col);
-    for _ in 0..(row - 1) {
+    for (add, _) in (0..(row - 1)).enumerate() {
         out += col + add;
-        add += 1;
     }
     out
 }

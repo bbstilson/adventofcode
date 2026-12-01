@@ -92,12 +92,12 @@ impl Board {
         } else {
             Some(down)
         };
-        let left = if idx % self.width != 0 {
+        let left = if !idx.is_multiple_of(self.width) {
             Some(idx - 1)
         } else {
             None
         };
-        let right = if (idx + 1) % self.width != 0 {
+        let right = if !(idx + 1).is_multiple_of(self.width) {
             Some(idx + 1)
         } else {
             None

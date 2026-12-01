@@ -1,12 +1,12 @@
+use std::sync::LazyLock;
+
 use anyhow::Result;
-use lazy_static::lazy_static;
 use regex::Regex;
 
 use crate::adventofcode::AdventOfCode;
 
-lazy_static! {
-    static ref LINE_REGEX: Regex = Regex::new(r"(?P<l>[ABC]) (?P<r>[XYZ])").unwrap();
-}
+static LINE_REGEX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?P<l>[ABC]) (?P<r>[XYZ])").unwrap());
 
 pub struct Day2;
 

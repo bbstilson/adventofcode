@@ -29,7 +29,7 @@ fn is_safe(xs: &[i32]) -> bool {
     let diff = (a - b).abs();
     println!("is_increasing = {is_increasing}");
     println!("diff = {diff}");
-    if diff < 1 && diff > 3 {
+    if !(1..=3).contains(&diff) {
         return false;
     }
 

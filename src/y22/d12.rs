@@ -137,18 +137,16 @@ impl Map {
             })
             .collect::<HashMap<Coord, char>>();
 
-        let start: Coord = char_map
+        let start: Coord = *char_map
             .iter()
             .find(|(_, char)| char == &&'S')
             .unwrap()
-            .0
-            .clone();
-        let end: Coord = char_map
+            .0;
+        let end: Coord = *char_map
             .iter()
             .find(|(_, char)| char == &&'E')
             .unwrap()
-            .0
-            .clone();
+            .0;
 
         let map = char_map
             .into_iter()
@@ -175,8 +173,7 @@ impl Map {
         let (x, y) = coord;
         [(x, y + 1), (x, y - 1), (x + 1, y), (x - 1, y)]
             .iter()
-            .filter(|neighbor| self.can_reach(&coord, *neighbor))
-            .map(|c| *c)
+            .filter(|neighbor| self.can_reach(&coord, neighbor)).copied()
             .collect::<Vec<_>>()
     }
 
@@ -184,11 +181,7 @@ impl Map {
         if self.map.contains_key(b) {
             let a_height = self.map[a];
             let b_height = self.map[b];
-            if b_height >= a_height || b_height + 1 == a_height {
-                true
-            } else {
-                false
-            }
+            b_height >= a_height || b_height + 1 == a_height
         } else {
             false
         }

@@ -48,10 +48,7 @@ fn nice_word(word: &str) -> bool {
     let mut has_repeat = false;
 
     for letter in word.chars() {
-        let is_vowel = match letter {
-            'a' | 'e' | 'i' | 'o' | 'u' => true,
-            _ => false,
-        };
+        let is_vowel = matches!(letter, 'a' | 'e' | 'i' | 'o' | 'u');
         if is_vowel {
             vowels += 1;
         }
@@ -92,7 +89,7 @@ fn nice_word_2(word: &str) -> bool {
                 prev.insert(a_idx);
             }
             None => {
-                pairs.insert((a, b), HashSet::from_iter(vec![a_idx].into_iter()));
+                pairs.insert((a, b), HashSet::from_iter(vec![a_idx]));
             }
         }
     }

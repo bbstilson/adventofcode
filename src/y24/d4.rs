@@ -19,8 +19,8 @@ fn part2(ws: &Wordsearch) {
     // find all the 'A's. Check the corners for the right letters.
     let mut a_coords = vec![];
     for y in 0..ws.height {
-        for x in 0..ws.width {
-            if ws.board[y][x] == 'A' {
+        for (x, i) in ws.board[y].iter().enumerate().take(ws.width) {
+            if *i == 'A' {
                 a_coords.push((x, y));
             }
         }
@@ -201,10 +201,10 @@ impl Search<'_> {
             vec![(self.start, self.dir)]
         } else {
             let mut out = vec![];
-            if let Some((x, y)) = self.ws.dir_to_coord(x, y, self.dir) {
-                if word[0] == self.ws.board[y][x] {
-                    out.append(&mut self.search(x, y, &word[1..]));
-                }
+            if let Some((x, y)) = self.ws.dir_to_coord(x, y, self.dir)
+                && word[0] == self.ws.board[y][x]
+            {
+                out.append(&mut self.search(x, y, &word[1..]));
             }
             out
         }

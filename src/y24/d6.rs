@@ -112,7 +112,7 @@ impl GuardMap {
             Dir::L => (left, Some(cy)),
         };
 
-        nx.and_then(|x| ny.map(|y| (x, y)))
+        nx.zip(ny)
             .filter(|c| self.is_valid_pos(*c))
     }
 

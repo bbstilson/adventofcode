@@ -152,7 +152,7 @@ impl Board {
                 .1;
 
             for t in toadd.iter() {
-                seen.insert(t.clone());
+                seen.insert(*t);
             }
         }
 
@@ -167,7 +167,7 @@ fn scan_for_tallest(
     tree: &u32,
 ) -> Option<(u32, Vec<Coord>)> {
     if tree > tallest {
-        seen.push(coord.clone());
+        seen.push(*coord);
         *tallest = *tree;
     }
     Some((*tree, seen.clone()))
@@ -199,7 +199,7 @@ impl AdventOfCode for Day8 {
             })
             .collect::<Board>();
 
-        let input = vec!["30373", "25512", "65332", "33549", "35390"]
+        let input = ["30373", "25512", "65332", "33549", "35390"]
             .iter()
             .enumerate()
             .map(|(row, line)| {
@@ -231,13 +231,13 @@ fn part_1(board: &Board) {
     let bottom = &rotated.scan_right_left();
 
     let interior_count = left
-        .union(&right)
+        .union(right)
         .map(|t| t.to_owned())
         .collect::<HashSet<_>>()
-        .union(&top)
+        .union(top)
         .map(|t| t.to_owned())
         .collect::<HashSet<_>>()
-        .union(&bottom)
+        .union(bottom)
         .collect::<HashSet<_>>()
         .len();
 
@@ -254,8 +254,7 @@ fn part_2(board: &Board) {
         .clone()
         .board
         .iter()
-        .flatten()
-        .map(|t| t.clone())
+        .flatten().copied()
         .max_by(|a, b| board.viewable_from(a).cmp(&board.viewable_from(b)))
         .unwrap()
         .1;

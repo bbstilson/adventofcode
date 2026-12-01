@@ -27,6 +27,6 @@ impl<K: Hash + PartialEq + Eq + Copy> FreqMap<K> {
         self.0
             .iter()
             .sorted_by(|a, b| Ord::cmp(&b.1, &a.1))
-            .map(|(k, _)| k.clone())
+            .map(|(k, _)| *k)
     }
 }

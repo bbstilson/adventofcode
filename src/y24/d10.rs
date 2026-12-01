@@ -116,7 +116,7 @@ impl TopoMap {
             // down
             Some(idx + self.width),
             // left
-            if idx % self.width == 0 {
+            if idx.is_multiple_of(self.width) {
                 None
             } else {
                 idx.checked_sub(1)
