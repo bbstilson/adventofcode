@@ -1,11 +1,12 @@
+use std::sync::LazyLock;
+
 use anyhow::Result;
-use once_cell::sync::Lazy;
 use regex::Regex;
 
 use crate::adventofcode::AdventOfCode;
 
-static GAME_REGEX: Lazy<Regex> =
-    Lazy::new(|| Regex::new(r"Game (?P<game_id>\d+): (?P<hands>.+)").unwrap());
+static GAME_REGEX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"Game (?P<game_id>\d+): (?P<hands>.+)").unwrap());
 
 pub struct Day2;
 

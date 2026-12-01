@@ -13,7 +13,6 @@ dependencies = [
  "itertools",
  "md-5",
  "num",
- "once_cell",
  "regex",
  "reqwest",
  "serde",

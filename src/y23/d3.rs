@@ -1,11 +1,12 @@
+use std::sync::LazyLock;
+
 use anyhow::Result;
-use once_cell::sync::Lazy;
 use regex::Regex;
 
 use crate::adventofcode::AdventOfCode;
 
-static SYMBOL_REGEX: Lazy<Regex> = Lazy::new(|| Regex::new(r"([^a-zA-Z0-9\.])").unwrap());
-static NUMBERS_REGEX: Lazy<Regex> = Lazy::new(|| Regex::new(r"(\d+)").unwrap());
+static SYMBOL_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([^a-zA-Z0-9\.])").unwrap());
+static NUMBERS_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(\d+)").unwrap());
 
 pub struct Day;
 

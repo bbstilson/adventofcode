@@ -1,10 +1,11 @@
-use once_cell::sync::Lazy;
+use std::sync::LazyLock;
+
 use regex::Regex;
 
 use crate::adventofcode::AdventOfCode;
 
-static MUL_RE: Lazy<Regex> =
-    Lazy::new(|| Regex::new(r"mul\((\d+),(\d+)\)|don't\(\)|do\(\)").unwrap());
+static MUL_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"mul\((\d+),(\d+)\)|don't\(\)|do\(\)").unwrap());
 
 pub struct Day;
 

@@ -1,15 +1,14 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, sync::LazyLock};
 
 use anyhow::Result;
 use fancy_regex::Regex;
-use once_cell::sync::Lazy;
 
 use crate::adventofcode::AdventOfCode;
 
-static NUMBER_REGEX: Lazy<Regex> =
-    Lazy::new(|| Regex::new(r"(?=(\d|one|two|three|four|five|six|seven|eight|nine))").unwrap());
+static NUMBER_REGEX: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(?=(\d|one|two|three|four|five|six|seven|eight|nine))").unwrap());
 
-static STR_TO_NUM: Lazy<HashMap<&str, &str>> = Lazy::new(|| {
+static STR_TO_NUM: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| {
     HashMap::from([
         ("one", "1"),
         ("two", "2"),

@@ -1,15 +1,14 @@
 use core::panic;
-use std::collections::HashMap;
+use std::{collections::HashMap, sync::LazyLock};
 
 use anyhow::Result;
 use itertools::Itertools;
-use once_cell::sync::Lazy;
 use regex::Regex;
 
 use crate::adventofcode::AdventOfCode;
 
-static LINE: Lazy<Regex> =
-    Lazy::new(|| Regex::new(r"([A-Za-z]+) would (gain|lose) (\d+) .+ ([A-Za-z]+)\.").unwrap());
+static LINE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"([A-Za-z]+) would (gain|lose) (\d+) .+ ([A-Za-z]+)\.").unwrap());
 pub struct Day;
 
 type Pairs = HashMap<String, HashMap<String, i64>>;

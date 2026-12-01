@@ -1,20 +1,24 @@
 use std::{
     collections::{HashMap, HashSet},
     hash::Hash,
+    sync::LazyLock,
 };
 
 use itertools::Either;
-use once_cell::sync::Lazy;
 use regex::Regex;
 
 use crate::adventofcode::AdventOfCode;
 
-static ASSIGN: Lazy<Regex> = Lazy::new(|| regex::Regex::new(r"^(\d+|\w+) -> (.+)").unwrap());
-static AND: Lazy<Regex> = Lazy::new(|| regex::Regex::new(r"(.+) AND (.+) -> (.+)").unwrap());
-static OR: Lazy<Regex> = Lazy::new(|| regex::Regex::new(r"(.+) OR (.+) -> (.+)").unwrap());
-static NOT: Lazy<Regex> = Lazy::new(|| regex::Regex::new(r"NOT (.+) -> (.+)").unwrap());
-static LSHIFT: Lazy<Regex> = Lazy::new(|| regex::Regex::new(r"(.+) LSHIFT (\d+) -> (.+)").unwrap());
-static RSHIFT: Lazy<Regex> = Lazy::new(|| regex::Regex::new(r"(.+) RSHIFT (\d+) -> (.+)").unwrap());
+static ASSIGN: LazyLock<Regex> =
+    LazyLock::new(|| regex::Regex::new(r"^(\d+|\w+) -> (.+)").unwrap());
+static AND: LazyLock<Regex> =
+    LazyLock::new(|| regex::Regex::new(r"(.+) AND (.+) -> (.+)").unwrap());
+static OR: LazyLock<Regex> = LazyLock::new(|| regex::Regex::new(r"(.+) OR (.+) -> (.+)").unwrap());
+static NOT: LazyLock<Regex> = LazyLock::new(|| regex::Regex::new(r"NOT (.+) -> (.+)").unwrap());
+static LSHIFT: LazyLock<Regex> =
+    LazyLock::new(|| regex::Regex::new(r"(.+) LSHIFT (\d+) -> (.+)").unwrap());
+static RSHIFT: LazyLock<Regex> =
+    LazyLock::new(|| regex::Regex::new(r"(.+) RSHIFT (\d+) -> (.+)").unwrap());
 
 pub struct Day;
 
