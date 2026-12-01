@@ -1,7 +1,7 @@
 // TODO: part 2. point in polygon needs edge case handling of a point being on a line
 
 use std::{
-    collections::{hash_map::Entry, HashMap, HashSet, VecDeque},
+    collections::{HashMap, HashSet, VecDeque, hash_map::Entry},
     ops::Add,
 };
 
