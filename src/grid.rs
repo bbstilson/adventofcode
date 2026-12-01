@@ -8,17 +8,13 @@ pub struct Grid<T> {
     height: isize,
 }
 
-impl<'a, V> Grid<V> {
-    pub fn from_string_vec<
-        T,
+impl<V> Grid<V> {
+    pub fn from_string_vec<T, J, SSB, F>(xs: Vec<String>, split_string_by: SSB, f: F) -> Grid<V>
+    where
         J: IntoIterator<Item = T>,
         SSB: Fn(String) -> J,
         F: Fn(T) -> V + Copy,
-    >(
-        xs: Vec<String>,
-        split_string_by: SSB,
-        f: F,
-    ) -> Grid<V> {
+    {
         let height = xs.len() as isize;
         let width = xs.first().unwrap().len() as isize;
         let map = xs

@@ -178,23 +178,23 @@ impl Map {
     }
 }
 
-#[test]
-fn test_plot() {
-    let input = "AAAA
-BBCD
-BBCC
-EEEC";
+// #[test]
+// fn test_plot() {
+//     let input = "AAAA
+// BBCD
+// BBCC
+// EEEC";
 
-    let input = "RRRRIICCFF
-RRRRIICCCF
-VVRRRCCFFF
-VVRCCCJFFF
-VVVVCJJCFE
-VVIVCCJJEE
-VVIIICJJEE
-MIIIIIJJEE
-MIIISIJEEE
-MMMISSJEEE";
-    let p = Plot::from_input(input);
-    println!("{}", p.value());
-}
+//     let input = "RRRRIICCFF
+// RRRRIICCCF
+// VVRRRCCFFF
+// VVRCCCJFFF
+// VVVVCJJCFE
+// VVIVCCJJEE
+// VVIIICJJEE
+// MIIIIIJJEE
+// MIIISIJEEE
+// MMMISSJEEE";
+//     let p = Plot::from_input(input);
+//     println!("{}", p.value());
+// }

@@ -74,7 +74,7 @@ struct Map<'a> {
     map: HashMap<&'a str, (&'a str, &'a str)>,
 }
 
-fn parse_input(input: &str) -> Map {
+fn parse_input<'a>(input: &'a str) -> Map<'a> {
     let (instructions, map) = input.split_once("\n\n").unwrap();
 
     Map {
